@@ -1,0 +1,14 @@
+{
+	"presets": [
+		[
+			"@babel/preset-env",
+			{
+				// Force Babel to transform ES Modules (import/export) into CommonJS (require/module.exports)
+				// This directly addresses the error you are seeing.
+				"modules": "commonjs"
+			}
+		],
+		"@babel/preset-react"
+	],
+	"plugins": ["babel-plugin-styled-components"]
+}
