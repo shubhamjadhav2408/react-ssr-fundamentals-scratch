@@ -2,15 +2,14 @@ import GlobalStyles from "./styles/GlobalStyles";
 import React from "react";
 import Counter from "./components/Counter";
 import Todos from "./components/Todos";
+import { DarkModeProvider } from "./context/DarkModeContext";
 import styled from "styled-components";
+import DarkModeToggle from "./components/ui/DarkModeToggle";
 
 const AppLayout = styled.div`
 	min-height: 100vh;
 	padding: 1.5rem;
-	font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 	font-size: 100%;
-	background-color: #f0f4f8;
-	color: #1a202c;
 	text-align: center;
 `;
 
@@ -18,10 +17,9 @@ const Header = styled.h1`
 	font-size: 2.5em;
 	font-weight: 700;
 	margin-bottom: 2em;
-	color: #2c5282;
-	border-bottom: 0.1rem solid #e2e8f0;
 	padding-bottom: 0.5rem;
 	display: inline-block;
+	color: var(--color-brand-900);
 `;
 
 const ContentGrid = styled.main`
@@ -34,16 +32,18 @@ const ContentGrid = styled.main`
 
 const App = () => {
 	return (
-		<>
+		<DarkModeProvider>
 			<GlobalStyles />
-			<AppLayout className="light-mode">
-				<Header>React SSR Express App</Header>
+			<AppLayout>
+				<Header>
+					React SSR Express App | <DarkModeToggle />
+				</Header>
 				<ContentGrid>
 					<Counter />
 					<Todos />
 				</ContentGrid>
 			</AppLayout>
-		</>
+		</DarkModeProvider>
 	);
 };
 
